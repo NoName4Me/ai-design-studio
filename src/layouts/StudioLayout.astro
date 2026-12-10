@@ -5,12 +5,12 @@ import { withBase } from '../lib/url';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'gym' | 'product' | 'ab' | 'studio' | 'patterns' | 'atlas' | 'vault' | 'demo';
+  activeNav?: 'home' | 'gym' | 'product' | 'ab' | 'studio' | 'patterns' | 'atlas' | 'vault';
 }
 
 const {
   title,
-  description = 'AI Product & Design Engineering OS — 审美健身房、产品状态机、X 光解剖标本库、灵感收集库与实时风格复刻展台。',
+  description = 'AI Product & Design Engineering OS — 审美健身房、产品状态机、X 光解剖标本库、实景灵感图鉴与四协议契约生成器。',
   activeNav = 'home',
 } = Astro.props;
 
@@ -22,8 +22,7 @@ const navItems = [
   { id: 'studio', label: '契约生成', href: withBase('/studio') },
   { id: 'patterns', label: 'AI 交互', href: withBase('/patterns') },
   { id: 'atlas', label: 'X 光标本', href: withBase('/atlas') },
-  { id: 'vault', label: '灵感库', href: withBase('/vault') },
-  { id: 'demo', label: '风格 Demo', href: withBase('/demo') },
+  { id: 'vault', label: '灵感图鉴', href: withBase('/vault') },
 ] as const;
 ---
 

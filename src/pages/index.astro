@@ -18,9 +18,9 @@ import { withBase } from '../lib/url';
       </p>
 
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
-        <a class="btn primary" href={withBase('/demo')}>体验 8 风格实景 Demo</a>
+        <a class="btn primary" href={withBase('/vault')}>浏览实景灵感图鉴</a>
         <a class="btn" href={withBase('/gym')}>12 周品味健身房</a>
-        <a class="btn" href={withBase('/vault')}>24 标杆灵感库</a>
+        <a class="btn" href={withBase('/product')}>9 大产品状态机</a>
       </div>
 
       <!-- Compact Capability Strip -->
@@ -31,7 +31,7 @@ import { withBase } from '../lib/url';
         </div>
         <div>
           <span class="font-mono-tech">02 · PRODUCT</span>
-          <strong>9 状态机矩阵 · 8×5 风格实景 Demo</strong>
+          <strong>9 状态机矩阵 · 24 标杆实景图鉴</strong>
         </div>
         <div>
           <span class="font-mono-tech">03 · AGENTS</span>
@@ -48,44 +48,33 @@ import { withBase } from '../lib/url';
   <section class="section">
     <div class="section-head">
       <div>
-        <div class="kicker">EIGHT STUDIO WINGS</div>
-        <h2>八大核心实操工作区</h2>
+        <div class="kicker">SEVEN STUDIO WINGS</div>
+        <h2>七大核心实操工作区</h2>
       </div>
       <p>拒绝纯理论说教——每个工作区都是可动手操作、可打卡沉淀、可直接导出复用的活工具。</p>
     </div>
 
-    <!-- Flagship Spotlight Pair: Inspiration Vault + Live Style Demo Stage -->
-    <div class="grid-2" style="margin-bottom:18px;">
-      <a class="card card-link" href={withBase('/vault')} style="padding:24px;background:var(--surface-elevated);">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="card-num">WING 07 · INSPIRATION VAULT</span>
-            <span class="tag accent">24 个世界级标杆</span>
+    <!-- Flagship Spotlight: Unified Live Visual Inspiration Gallery -->
+    <a class="card card-link" href={withBase('/vault')} style="padding:24px 26px;margin-bottom:18px;background:var(--surface-elevated);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+        <div style="max-width:62ch;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="card-num">WING 07 · LIVE VISUAL INSPIRATION GALLERY</span>
+            <span class="tag accent">24 标杆 · 5 网页形态同屏对比</span>
           </div>
-          <h3 style="font-size:19px;margin-top:8px;">好设计 · 好交互 · 好视觉 · 好产品灵感库</h3>
-          <p style="margin-top:6px;">每张卡片自带实景微缩预览窗与「三行拆解（SEE / WHY / STEAL）」，支持本地收藏、录入自己的拆解、导出 Markdown 与复制 AI 指令。</p>
+          <h3 style="font-size:20px;margin-top:8px;">世界级好设计 · 好交互 · 好视觉 · 好产品实景图鉴</h3>
+          <p style="margin-top:6px;">摒弃纯文字书签与千篇一律的 AI 模板——宫格直接渲染 Linear、Stripe、Vercel Geist、Aesop、Teenage Engineering、出版书纸、Raycast、TradingView 的真实构图与交互细节，支持在宫格内一键切换「首页 / 控制台 / 定价 / 文档 / 设置」横向对比，点击卡片展开全屏实景、X-Ray 基因与三行拆解。</p>
         </div>
-        <div class="card-foot">
-          <span>24 个标杆 + 本地持久化采集</span>
-          <span>浏览灵感库 →</span>
-        </div>
-      </a>
-
-      <a class="card card-link" href={withBase('/demo')} style="padding:24px;background:var(--surface-elevated);">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="card-num">WING 08 · LIVE STYLE STAGE</span>
-            <span class="tag signal">8 风格 × 5 网页形态</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            {['#0b0c0e', '#635bff', '#000000', '#fffef2', '#ff4d00', '#c84b24', '#ff6363', '#26a69a'].map((hex) => (
+              <span style={`width:16px;height:16px;border-radius:3px;background:${hex};border:1px solid rgba(128,128,128,0.35);`} />
+            ))}
           </div>
-          <h3 style="font-size:19px;margin-top:8px;">世界级风格实景复刻展台</h3>
-          <p style="margin-top:6px;">在 Linear、Stripe、Vercel Geist、Aesop、Teenage Engineering、出版书纸、Raycast、TradingView 之间实时切换，重绘落地页、控制台、定价、文档与设置页。</p>
+          <span class="btn primary">进入实景灵感图鉴 →</span>
         </div>
-        <div class="card-foot">
-          <span>支持 X-Ray 透视与窄屏切换</span>
-          <span>进入展台 →</span>
-        </div>
-      </a>
-    </div>
+      </div>
+    </a>
 
     <!-- Top 2 Flagship Bento Cards with Live Mini-Wireframes -->
     <div class="grid-2" style="margin-bottom:18px;">

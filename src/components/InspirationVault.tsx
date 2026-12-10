@@ -5,7 +5,13 @@ import {
   type VaultCategory,
   type VaultItem,
 } from '../data/vaultItems';
-import { STYLE_DEMO_MAP, type StyleDemoId } from '../data/styleDemos';
+import {
+  PAGE_ARCHETYPES,
+  STYLE_DEMO_MAP,
+  type PageArchetypeId,
+  type StyleDemoId,
+} from '../data/styleDemos';
+import { FullStyleReplica, MiniSpecimenCanvas } from './StyleSpecimens';
 
 type FilterTab = 'all' | VaultCategory | 'saved';
 
@@ -39,16 +45,19 @@ const VAULT_TO_DEMO_STYLE: Record<string, StyleDemoId> = {
   'shreyas-product': 'editorial',
 };
 
-interface Props {
-  demoBaseUrl?: string;
-}
-
-export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
+export default function InspirationVault() {
   const [tab, setTab] = useState<FilterTab>('all');
+  const [gridView, setGridView] = useState<PageArchetypeId>('landing');
   const [query, setQuery] = useState('');
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const [customItems, setCustomItems] = useState<VaultItem[]>([]);
   const [showAdd, setShowAdd] = useState(false);
+
+  // Full-screen Inspector Modal state (when user clicks any gallery card)
+  const [activeItem, setActiveItem] = useState<VaultItem | null>(null);
+  const [modalView, setModalView] = useState<PageArchetypeId>('landing');
+  const [modalXray, setModalXray] = useState(false);
+  const [modalCompact, setModalCompact] = useState(false);
 
   // Add-your-own form state (3-line teardown method)
   const [name, setName] = useState('');
@@ -69,6 +78,16 @@ export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
     }
   }, []);
 
+  // Close modal with Escape key
+  useEffect(() => {
+    if (!activeItem) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveItem(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeItem]);
+
   const allItems = useMemo(() => [...customItems, ...INITIAL_VAULT_ITEMS], [customItems]);
 
   const filtered = useMemo(() => {
@@ -82,7 +101,15 @@ export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
     });
   }, [allItems, tab, query, savedIds]);
 
-  function toggleSave(id: string) {
+  function openInspector(item: VaultItem) {
+    setActiveItem(item);
+    setModalView(gridView);
+    setModalXray(false);
+    setModalCompact(false);
+  }
+
+  function toggleSave(id: string, e?: React.MouseEvent) {
+    if (e) e.stopPropagation();
     setSavedIds((prev) => {
       const next = { ...prev, [id]: !prev[id] };
       try {
@@ -146,11 +173,14 @@ export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
   }
 
   const savedCount = Object.values(savedIds).filter(Boolean).length;
+  const activeStyleId: StyleDemoId = activeItem ? VAULT_TO_DEMO_STYLE[activeItem.id] || 'editorial' : 'linear';
+  const activeSpec = STYLE_DEMO_MAP[activeStyleId];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      {/* Filter + Search + Actions Toolbar */}
+      {/* Unified Gallery Toolbar: Category + Live Page-Archetype Switcher + Search */}
       <div className="card" style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {/* Row 1: Category Filter + Actions */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <div className="pill-group">
             <button type="button" className={`pill ${tab === 'all' ? 'active' : ''}`} onClick={() => setTab('all')}>
@@ -171,7 +201,7 @@ export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn" onClick={exportSavedMarkdown}>
-              导出收藏为 Markdown
+              导出 Markdown
             </button>
             <button type="button" className="btn primary" onClick={() => setShowAdd((v) => !v)}>
               {showAdd ? '收起录入' : '+ 录入我的灵感'}
@@ -179,24 +209,54 @@ export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
           </div>
         </div>
 
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="搜索产品名、关键词、设计原则（如：键盘、留白、Diff、信任、出版、量化）..."
+        {/* Row 2: Live Grid Page-Archetype Switcher (Compare all styles across same page type!) + Search */}
+        <div
           style={{
-            width: '100%',
-            padding: '9px 12px',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--line-strong)',
-            background: 'var(--bg)',
-            color: 'var(--ink)',
-            fontSize: 13.5,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 12,
+            paddingTop: 12,
+            borderTop: '1px solid var(--line)',
           }}
-        />
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--muted)', marginRight: 4 }}>
+              宫格对比形态
+            </span>
+            {PAGE_ARCHETYPES.map((arch) => (
+              <button
+                key={arch.id}
+                type="button"
+                className={`pill ${gridView === arch.id ? 'active' : ''}`}
+                onClick={() => setGridView(arch.id)}
+              >
+                {arch.label}
+              </button>
+            ))}
+          </div>
+
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="搜索标杆、关键词（如：键盘、留白、Diff、出版、量化）..."
+            style={{
+              flex: '1 1 240px',
+              maxWidth: 340,
+              padding: '7px 11px',
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--line-strong)',
+              background: 'var(--bg)',
+              color: 'var(--ink)',
+              fontSize: 13,
+            }}
+          />
+        </div>
       </div>
 
-      {/* Add Custom Inspiration Form (3-Line Method) */}
+      {/* Add Custom Inspiration Form */}
       {showAdd && (
         <form onSubmit={handleAdd} className="card" style={{ padding: 22, background: 'var(--surface)', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div>
@@ -261,237 +321,267 @@ export default function InspirationVault({ demoBaseUrl = '/demo' }: Props) {
         </form>
       )}
 
-      {/* Results Grid */}
+      {/* 3-Column Visual Gallery Grid */}
       {filtered.length === 0 ? (
         <div className="card" style={{ padding: 40, textAlign: 'center' }}>
           <div className="font-mono-tech" style={{ fontSize: 11, color: 'var(--muted)' }}>0 MATCHING SPECIMENS</div>
           <h3 style={{ marginTop: 8 }}>当前筛选下暂无条目</h3>
-          <p style={{ marginTop: 6 }}>可以清空搜索词，或点击右上角“+ 录入我的灵感”添加自己的三行拆解。</p>
           <div style={{ marginTop: 14 }}>
             <button type="button" className="btn" onClick={() => { setTab('all'); setQuery(''); }}>重置筛选</button>
           </div>
         </div>
       ) : (
-        <div className="grid-2">
+        <div className="grid-3" style={{ gap: 18 }}>
           {filtered.map((item) => {
             const isSaved = !!savedIds[item.id];
-            const demoStyleId: StyleDemoId = VAULT_TO_DEMO_STYLE[item.id] || 'editorial';
-            const demoSpec = STYLE_DEMO_MAP[demoStyleId];
-            const dt = demoSpec.tokens;
-            const demoHref = `${demoBaseUrl}?style=${demoStyleId}`;
+            const styleId: StyleDemoId = VAULT_TO_DEMO_STYLE[item.id] || 'editorial';
 
             return (
               <article
                 key={item.id}
-                className="card"
+                className="card card-link"
+                onClick={() => openInspector(item)}
                 style={{
+                  padding: 0,
+                  overflow: 'hidden',
+                  cursor: 'pointer',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  gap: 14,
-                  padding: 20,
                 }}
               >
                 <div>
-                  {/* Live Mini Visual Style Specimen Preview */}
-                  <a
-                    href={demoHref}
-                    title={`以「${demoSpec.shortName}」风格打开完整实景 Demo`}
-                    style={{
-                      display: 'block',
-                      borderRadius: 8,
-                      overflow: 'hidden',
-                      border: `1px solid ${dt.lineStrong}`,
-                      background: dt.bg,
-                      backgroundImage: dt.heroGlow !== 'none' ? dt.heroGlow : undefined,
-                      color: dt.ink,
-                      marginBottom: 14,
-                      textDecoration: 'none',
-                    }}
-                  >
-                    {/* Mini top bar */}
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '6px 10px',
-                        borderBottom: `1px solid ${dt.line}`,
-                        fontSize: 9.5,
-                        fontFamily: dt.monoFont,
-                        color: dt.inkMuted,
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        <span style={{ width: 6, height: 6, borderRadius: dt.btnRadius, background: dt.accent }} />
-                        <span>{item.name}</span>
+                  {/* Live Bespoke Mini Visual Canvas (Reacts to gridView!) */}
+                  <MiniSpecimenCanvas styleId={styleId} archetype={gridView} />
+
+                  {/* Clean Editorial Card Metadata */}
+                  <div style={{ padding: '14px 16px 12px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <span className="card-num" style={{ fontSize: 10 }}>
+                        {CATEGORY_LABELS[item.category].split(' · ')[0]} · {item.domain}
                       </span>
-                      <span style={{ color: dt.accent }}>实景 Demo →</span>
-                    </div>
-
-                    {/* Mini UI wireframe with real surface/ink/radius/accent */}
-                    <div style={{ padding: '12px 12px 11px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <div
-                          style={{
-                            fontFamily: dt.headingFont,
-                            fontSize: 13.5,
-                            fontWeight: dt.headingWeight,
-                            letterSpacing: dt.headingTracking,
-                            color: dt.ink,
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                          }}
-                        >
-                          {item.domain}
-                        </div>
-                        <div style={{ display: 'flex', gap: 6, marginTop: 7 }}>
+                      <div style={{ display: 'flex', gap: 4 }}>
+                        {item.swatches.map((hex) => (
                           <span
+                            key={hex}
                             style={{
-                              padding: '3px 8px',
-                              borderRadius: dt.btnRadius,
-                              background: dt.accent,
-                              color: dt.accentInk,
-                              fontSize: 9.5,
-                              fontFamily: dt.uppercaseLabels ? dt.monoFont : dt.bodyFont,
+                              width: 10,
+                              height: 10,
+                              borderRadius: 2,
+                              background: hex,
+                              border: '1px solid rgba(128,128,128,0.32)',
                             }}
-                          >
-                            Primary CTA
-                          </span>
-                          <span
-                            style={{
-                              padding: '3px 8px',
-                              borderRadius: dt.btnRadius,
-                              background: dt.surface,
-                              color: dt.inkMuted,
-                              border: `1px solid ${dt.lineStrong}`,
-                              fontSize: 9.5,
-                              fontFamily: dt.monoFont,
-                            }}
-                          >
-                            {dt.radius}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Mini Bento / Metric Blocks */}
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, width: 108, flexShrink: 0 }}>
-                        <div style={{ padding: '6px 7px', borderRadius: dt.radius, background: dt.surface, border: `1px solid ${dt.line}` }}>
-                          <div style={{ fontFamily: dt.monoFont, fontSize: 10, fontWeight: 600, color: dt.ink }}>99.9%</div>
-                          <div style={{ fontSize: 8.5, color: dt.positive, fontFamily: dt.monoFont }}>+14%</div>
-                        </div>
-                        <div style={{ padding: '6px 7px', borderRadius: dt.radius, background: dt.surfaceAlt, border: `1px solid ${dt.line}` }}>
-                          <div style={{ fontFamily: dt.monoFont, fontSize: 10, fontWeight: 600, color: dt.ink }}>38ms</div>
-                          <div style={{ fontSize: 8.5, color: dt.inkMuted, fontFamily: dt.monoFont }}>P95</div>
-                        </div>
+                          />
+                        ))}
                       </div>
                     </div>
-                  </a>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                    <span className="card-num">
-                      {CATEGORY_LABELS[item.category].split(' · ')[0]} · {item.domain.toUpperCase()}
-                    </span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                      {item.swatches.map((hex) => (
-                        <span
-                          key={hex}
-                          title={hex}
-                          style={{
-                            width: 12,
-                            height: 12,
-                            borderRadius: 3,
-                            background: hex,
-                            border: '1px solid rgba(128,128,128,0.32)',
-                            display: 'inline-block',
-                          }}
-                        />
-                      ))}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
+                      <h3 style={{ margin: 0, fontSize: 16.5 }}>{item.name}</h3>
+                      <button
+                        type="button"
+                        onClick={(e) => toggleSave(item.id, e)}
+                        className={`tag ${isSaved ? 'accent' : ''}`}
+                        style={{ cursor: 'pointer', fontSize: 10 }}
+                      >
+                        {isSaved ? '已收藏' : '收藏'}
+                      </button>
                     </div>
-                  </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginTop: 8 }}>
-                    <h3 style={{ margin: 0, fontSize: 18 }}>
-                      {item.url ? (
-                        <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', textDecorationColor: 'var(--line-strong)', textUnderlineOffset: 4 }}>
-                          {item.name} ↗
-                        </a>
-                      ) : (
-                        item.name
-                      )}
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => toggleSave(item.id)}
-                      className={`tag ${isSaved ? 'accent' : ''}`}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      {isSaved ? '已收藏' : '收藏'}
-                    </button>
-                  </div>
-
-                  <p style={{ marginTop: 5, fontSize: 13.5, color: 'var(--ink-secondary)' }}>{item.tagline}</p>
-
-                  {/* Structured 3-Line Teardown */}
-                  <div
-                    style={{
-                      marginTop: 12,
-                      paddingTop: 12,
-                      borderTop: '1px solid var(--line)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 7,
-                      fontSize: 13,
-                    }}
-                  >
-                    <div>
-                      <span className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--muted)', marginRight: 6 }}>SEE</span>
-                      <span style={{ color: 'var(--ink-secondary)' }}>{item.whatISee}</span>
-                    </div>
-                    <div>
-                      <span className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--muted)', marginRight: 6 }}>WHY</span>
-                      <span style={{ color: 'var(--ink-secondary)' }}>{item.whyItWorks}</span>
-                    </div>
-                    <div style={{ padding: '8px 10px', borderRadius: 6, background: 'var(--bg)', border: '1px solid var(--line)', marginTop: 2 }}>
-                      <span className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--accent-ink)', fontWeight: 600, marginRight: 6 }}>STEAL</span>
-                      <strong style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink)' }}>{item.ruleToSteal}</strong>
-                    </div>
+                    <p style={{ marginTop: 5, fontSize: 12.5, lineHeight: 1.55, color: 'var(--ink-secondary)' }}>
+                      {item.tagline}
+                    </p>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
-                  <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-                    {item.tags.map((t) => (
-                      <span key={t} className="tag" style={{ fontSize: 10 }}>{t}</span>
-                    ))}
-                  </div>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    <a
-                      href={demoHref}
-                      className="btn"
-                      style={{ padding: '5px 10px', fontSize: 12 }}
-                    >
-                      实景 Demo →
-                    </a>
-                    <button
-                      type="button"
-                      className="btn"
-                      style={{ padding: '5px 10px', fontSize: 12 }}
-                      onClick={() =>
-                        (window as unknown as { studioCopy?: (t: string, m: string) => void }).studioCopy?.(
-                          item.aiPrompt,
-                          `已复制「${item.name}」的 AI 参考指令`
-                        )
-                      }
-                    >
-                      复制 AI 指令
-                    </button>
-                  </div>
+                <div
+                  style={{
+                    padding: '10px 16px',
+                    borderTop: '1px solid var(--line)',
+                    background: 'var(--bg)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    fontSize: 11.5,
+                  }}
+                >
+                  <span style={{ color: 'var(--accent-ink)', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '68%' }}>
+                    STEAL · {item.ruleToSteal}
+                  </span>
+                  <span className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--ink)', flexShrink: 0 }}>
+                    展开实景 →
+                  </span>
                 </div>
               </article>
             );
           })}
+        </div>
+      )}
+
+      {/* Full-Screen Detail & Multi-Archetype Inspector Modal */}
+      {activeItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setActiveItem(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            background: 'rgba(12, 12, 11, 0.72)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: 1120,
+              maxHeight: '92vh',
+              overflowY: 'auto',
+              background: 'var(--bg)',
+              border: '1px solid var(--line-strong)',
+              borderRadius: 14,
+              boxShadow: '0 32px 80px rgba(0,0,0,0.45)',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            {/* Inspector Header */}
+            <div
+              style={{
+                position: 'sticky',
+                top: 0,
+                zIndex: 10,
+                background: 'var(--surface)',
+                borderBottom: '1px solid var(--line)',
+                padding: '14px 22px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+                  <h2 style={{ margin: 0, fontSize: 20 }}>{activeItem.name}</h2>
+                  <span className="font-mono-tech" style={{ fontSize: 11, color: 'var(--muted)' }}>
+                    {activeItem.domain} · 对应风格：{activeSpec.shortName}
+                  </span>
+                  {activeItem.url && (
+                    <a
+                      href={activeItem.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ fontSize: 12, color: 'var(--accent-ink)', textDecoration: 'underline' }}
+                    >
+                      访问官网 ↗
+                    </a>
+                  )}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '5px 11px', fontSize: 12 }}
+                    onClick={() =>
+                      (window as unknown as { studioCopy?: (t: string, m: string) => void }).studioCopy?.(
+                        `${activeSpec.designMdSnippet}\n\n# Product Rule to Steal (${activeItem.name})\n- ${activeItem.ruleToSteal}`,
+                        `已复制「${activeItem.name}」的 DESIGN.md 风格与产品契约`
+                      )
+                    }
+                  >
+                    复制 DESIGN.md 契约
+                  </button>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '5px 11px', fontSize: 12 }}
+                    onClick={() => setActiveItem(null)}
+                  >
+                    关闭 (Esc)
+                  </button>
+                </div>
+              </div>
+
+              {/* Archetype + X-Ray + Viewport Switcher inside Inspector */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                <div className="pill-group">
+                  {PAGE_ARCHETYPES.map((arch) => (
+                    <button
+                      key={arch.id}
+                      type="button"
+                      className={`pill ${modalView === arch.id ? 'active' : ''}`}
+                      onClick={() => setModalView(arch.id)}
+                    >
+                      {arch.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button
+                    type="button"
+                    className={`pill ${modalXray ? 'active' : ''}`}
+                    onClick={() => setModalXray((v) => !v)}
+                  >
+                    {modalXray ? '收起 X-Ray 基因' : 'X-Ray 风格基因'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`pill ${modalCompact ? 'active' : ''}`}
+                    onClick={() => setModalCompact((v) => !v)}
+                  >
+                    {modalCompact ? '切回桌面全宽' : '窄屏 430px'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Inspector Body */}
+            <div style={{ padding: '20px 22px 26px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+              {/* Optional X-Ray Token Strip */}
+              {modalXray && (
+                <div className="card" style={{ padding: '14px 18px', background: 'var(--surface)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, fontSize: 12.5 }}>
+                  <div>
+                    <div className="font-mono-tech" style={{ fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>01 · 表面与层级</div>
+                    <div style={{ color: 'var(--ink-secondary)', lineHeight: 1.55 }}>{activeSpec.designNotes.surface}</div>
+                  </div>
+                  <div>
+                    <div className="font-mono-tech" style={{ fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>02 · 排版与密度</div>
+                    <div style={{ color: 'var(--ink-secondary)', lineHeight: 1.55 }}>{activeSpec.designNotes.typography}</div>
+                  </div>
+                  <div>
+                    <div className="font-mono-tech" style={{ fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>03 · 色彩与克制纪律</div>
+                    <div style={{ color: 'var(--ink-secondary)', lineHeight: 1.55 }}>{activeSpec.designNotes.discipline}</div>
+                  </div>
+                </div>
+              )}
+
+              {/* Full Interactive Bespoke Style Replica */}
+              <FullStyleReplica styleId={activeStyleId} archetype={modalView} compact={modalCompact} />
+
+              {/* Structured 3-Line Teardown + AI Prompt */}
+              <div className="card" style={{ padding: '18px 20px', background: 'var(--surface)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 14 }}>
+                <div>
+                  <div className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 5 }}>01 · SEE（看到了什么）</div>
+                  <div style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--ink-secondary)' }}>{activeItem.whatISee}</div>
+                </div>
+                <div>
+                  <div className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 5 }}>02 · WHY（为什么成立）</div>
+                  <div style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--ink-secondary)' }}>{activeItem.whyItWorks}</div>
+                </div>
+                <div style={{ padding: '10px 12px', borderRadius: 8, background: 'var(--bg)', border: '1px solid var(--line)' }}>
+                  <div className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--accent-ink)', fontWeight: 600, marginBottom: 5 }}>03 · STEAL（要偷的硬规则）</div>
+                  <div style={{ fontSize: 13, lineHeight: 1.55, fontWeight: 600, color: 'var(--ink)' }}>{activeItem.ruleToSteal}</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

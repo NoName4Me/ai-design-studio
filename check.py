@@ -59,7 +59,6 @@ def main() -> int:
         "src/pages/atlas/index.astro",
         "src/pages/atlas/[slug].astro",
         "src/pages/vault.astro",
-        "src/pages/demo.astro",
         "public/registry/swiss-editorial.tokens.json",
     ]
     for rp in required_pages:
