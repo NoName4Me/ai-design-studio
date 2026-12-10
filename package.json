@@ -1,0 +1,29 @@
+{
+  "name": "ai-design-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Product & Design Engineering OS — Taste Gym, Product Craft, X-Ray Teardown Atlas & Agent Contract Generator.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && python3 check.py"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.2",
+    "@astrojs/react": "^4.2.1",
+    "@tailwindcss/vite": "^4.0.15",
+    "astro": "^5.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.15"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2"
+  }
+}

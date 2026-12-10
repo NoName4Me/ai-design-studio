@@ -1,0 +1,29 @@
+---
+title: "AI 幻觉、置信度表达与流式中途纠偏"
+problem: "长程 AI Agent 执行 10 步任务时，如何让用户随时介入而不必清空重来？"
+archetype: "AI Agent"
+difficulty: "Advanced"
+sliceId: "ai-steering"
+keyRule: "步骤外显为可插话轻轨 + 置信度显式标出 + 保留已完成上下文原地转向"
+antiPattern: "黑盒转圈 2 分钟后吐出一份跑偏结果，迫使用户点“停止”并重写全部提示词"
+order: 4
+---
+
+import XRaySlice from '../../components/XRaySlice';
+
+<XRaySlice client:load sliceId="ai-steering" />
+
+## 为什么这个设计成立
+
+AI-Native 产品最昂贵的不是 Token，而是**人类的等待与返工挫败感**。把 Agent 的计划步骤外显成一条轻轨，并在每一步允许人类原地注入转向约束（Steering），能让用户从“被动验收者”变成“随时微调方向的副驾驶”。
+
+## 产品决策剖析：它刻意 *不* 做什么
+
+- **不隐藏不确定性**：当模型把握不足时，显式呈现 `CONFIDENCE` 或关键假设，引导用户在分叉口提前纠偏。
+- **不在中途纠偏时销毁已完成步骤**：保留 Step 1 的扫描结果，仅从 Step 2 开始重写后续路径。
+
+## 可直接抄走的 `SPEC.md` 验收条
+
+```markdown
+- Long-running agent flows (>5s) MUST surface an explicit step rail with mid-flight steering that preserves prior completed steps.
+```

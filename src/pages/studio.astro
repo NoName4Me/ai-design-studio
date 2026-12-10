@@ -1,0 +1,19 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import ContractGenerator from '../components/ContractGenerator';
+---
+
+<StudioLayout
+  title="四协议双契约生成器"
+  activeNav="studio"
+>
+  <div class="kicker">WING 04 · HUMAN + AGENT CONTRACT GENERATOR</div>
+  <h1 class="display-title">把直觉编译成<br />AI 可执行的<em>四件套协议</em>。</h1>
+  <p class="lead-copy">
+    2026 年决定 AI 生成界面质量上限的不是玄学提示词，而是结构化契约。在这里实时调校视觉与产品反目标，一键导出 <strong>DESIGN.md</strong>、<strong>W3C DTCG tokens.json</strong>、<strong>SPEC.md</strong> 与 <strong>SKILL.md</strong>。
+  </p>
+
+  <div style="margin-top:28px;">
+    <ContractGenerator client:load />
+  </div>
+</StudioLayout>

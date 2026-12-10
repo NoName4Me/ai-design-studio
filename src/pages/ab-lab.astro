@@ -1,0 +1,19 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import AbContrastLab from '../components/AbContrastLab';
+---
+
+<StudioLayout
+  title="A/B 审美对照实验室"
+  activeNav="ab"
+>
+  <div class="kicker">WING 03 · SIDE-BY-SIDE TASTE CALIBRATION</div>
+  <h1 class="display-title">AI 默认输出 vs. <em>克制精修</em></h1>
+  <p class="lead-copy">
+    同样的业务需求，左侧是未加设计约束时 AI 最常见的默认产出（AI Slop），右侧是注入排版比例、色彩克制与产品状态纪律后的精修版本。开启 X 光网格，并一键复制每个场景的反 Slop 修复指令。
+  </p>
+
+  <div style="margin-top:28px;">
+    <AbContrastLab client:load />
+  </div>
+</StudioLayout>

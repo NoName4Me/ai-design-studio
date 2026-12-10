@@ -1,0 +1,30 @@
+---
+title: "高密度量化与监控表格如何做到零噪声"
+problem: "当同屏需要展示 10+ 实时指标与涨跌变化时，如何避免变成彩虹霓虹灯？"
+archetype: "Quant & Telemetry"
+difficulty: "Intermediate"
+sliceId: "dense-table"
+keyRule: "主数值统一中性亮白 + tabular-nums 右对齐 + 语义色只留给 Delta 列"
+antiPattern: "把每个指标装进不同颜色的发光大卡片里，且缺少基线对比与采样时间戳"
+order: 3
+---
+
+import XRaySlice from '../../components/XRaySlice';
+
+<XRaySlice client:load sliceId="dense-table" />
+
+## 为什么这个设计成立
+
+在金融终端与算力集群监控里，**颜色是稀缺的警报带宽**。当所有正常数值都保持冷静的中性亮白，而只有偏离基线的 Delta 列出现琥珀黄或警示红时，值班工程师的余光就能在 0.3 秒内锁定异常行。
+
+## 产品决策剖析：它刻意 *不* 做什么
+
+- **不隐藏采样窗口**：任何实时数字旁边必须标注窗口（如 `15S WINDOW`），否则无法判断抖动是瞬时尖刺还是趋势恶化。
+- **不混用小数位**：同一列强制统一精度与单位，消除垂直扫读时的视觉跳动。
+
+## 可直接抄走的 `DESIGN.md` 约束片段
+
+```markdown
+- All telemetry & financial tables MUST use `font-variant-numeric: tabular-nums` and right-aligned numeric columns.
+- Reserve semantic colors strictly for Delta/Anomaly columns; keep primary metric values neutral ink.
+```

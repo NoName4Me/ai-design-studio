@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import { withBase } from '../../lib/url';
+
+const entries = (await getCollection('atlas')).sort((a, b) => a.data.order - b.data.order);
+
+const archetypes = [
+  {
+    code: 'ARCHETYPE 01 · DEV & AI TOOLS',
+    title: '精密开发者工具（Linear / Raycast / Vercel 流派）',
+    swatches: ['#0d1117', '#161b22', '#e6edf3', '#58a6ff'],
+    mood: '零装饰、键盘优先（Cmd+K）、1px 半透明细线勾勒层次。',
+    type: '紧致无衬线 + 等宽快捷键提示，字号对比克制（12 / 14 / 20 / 28px）。',
+    avoid: '大圆角果冻按钮、高饱和背景块与冗余引导弹窗。',
+  },
+  {
+    code: 'ARCHETYPE 02 · EDITORIAL & KNOWLEDGE',
+    title: '建筑出版与深度知识库（Stripe Press / Kinfolk 流派）',
+    swatches: ['#f6f5f0', '#141413', '#dfddd5', '#b84222'],
+    mood: '暖纸底色、大留白、衬线大标题与清晰阅读行宽（58–66ch）。',
+    type: '1.250–1.333 强字阶落差，编号章节与边栏批注建立杂志节奏。',
+    avoid: '纯白刺眼底配纯黑字、宽屏铺满 120 字符长行。',
+  },
+  {
+    code: 'ARCHETYPE 03 · QUANT & TELEMETRY',
+    title: '量化金融与工业监控（Swiss Instrumentation 流派）',
+    swatches: ['#111211', '#1d1e1c', '#59b884', '#e0a04f'],
+    mood: '高信息密度但不拥挤，信号与噪声严格分离，颜色只表达涨跌与告警。',
+    type: '全表 tabular-nums 等宽右对齐，强制附带基线 Delta 与采样时间戳。',
+    avoid: '3D 饼图、彩虹配色仪表盘和小数位不统一。',
+  },
+  {
+    code: 'ARCHETYPE 04 · CRAFT & LIFESTYLE',
+    title: '器物消费与空间美学（Aesop / Muji / Braun 流派）',
+    swatches: ['#f3efe6', '#24211c', '#ddd5c5', '#4b5a3d'],
+    mood: '真实材质摄影为主角，UI 退后到几乎隐形，靠比例和留白传递品质。',
+    type: '克制文案、极少按钮、大量负空间让产品本体呼吸。',
+    avoid: '倒计时促销条、悬浮客服大图标与杂乱标签云。',
+  },
+];
+---
+
+<StudioLayout
+  title="X 光解剖标本库与行业语法"
+  activeNav="atlas"
+>
+  <div class="kicker">WING 06 · INTERACTIVE TEARDOWN ATLAS</div>
+  <h1 class="display-title">不做静态美图墙，做可透视的<em>X 光解剖标本库</em></h1>
+  <p class="lead-copy">
+    每一份标本都按“具体产品与交互难题”而非公司名索引。点开任意标本，均可直接交互、开启 X 光网格透视、阅读“它刻意不做什么”的产品剖析，并复制对应的 <code>DESIGN.md</code> / <code>SPEC.md</code> 约束片段。
+  </p>
+
+  <section class="section" style="margin-top:36px;">
+    <div class="section-head">
+      <div>
+        <div class="kicker">LIVE SPECIMENS</div>
+        <h2>核心交互解剖标本（MDX + Zod 强类型驱动）</h2>
+      </div>
+      <p>持续扩充中——在 <code>src/content/atlas/</code> 新增一个 MDX 文件即可自动生成新标本页。</p>
+    </div>
+
+    <div class="grid-2">
+      {entries.map((entry) => (
+        <a class="card card-link" href={withBase(`/atlas/${entry.id}`)}>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="card-num">SPECIMEN 0{entry.data.order} · {entry.data.archetype.toUpperCase()}</span>
+              <span class="tag">{entry.data.difficulty}</span>
+            </div>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.problem}</p>
+            <div class="font-mono-tech" style="margin-top:12px;font-size:11.5px;color:var(--accent-ink);">
+              KEY RULE: {entry.data.keyRule}
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>自带 X 光交互切片</span>
+            <span>打开解剖 →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">CROSS-INDUSTRY ARCHETYPES</div>
+        <h2>四大行业视觉语法基因图谱</h2>
+      </div>
+      <p>拒绝“一套模板打天下”，先锚定行业心智原型再定 Token。</p>
+    </div>
+
+    <div class="grid-2">
+      {archetypes.map((a) => (
+        <article class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="card-num">{a.code}</span>
+            <div style="display:flex;gap:5px;">
+              {a.swatches.map((hex) => (
+                <span style={`width:20px;height:20px;border-radius:4px;border:1px solid rgba(128,128,128,0.28);background:${hex};`} />
+              ))}
+            </div>
+          </div>
+          <h3 style="margin:0;">{a.title}</h3>
+          <div style="font-size:13.5px;color:var(--ink-secondary);display:flex;flex-direction:column;gap:6px;">
+            <div><strong style="color:var(--ink);">核心气质：</strong>{a.mood}</div>
+            <div><strong style="color:var(--ink);">排版纪律：</strong>{a.type}</div>
+            <div><strong style="color:var(--ink);">避坑红线：</strong>{a.avoid}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</StudioLayout>

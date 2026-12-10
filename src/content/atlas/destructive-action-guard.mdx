@@ -1,0 +1,28 @@
+---
+title: "不可逆删除的爆炸半径与防误触设计"
+problem: "如何防止用户在审批疲劳下，顺手点掉一条会摧毁生产数据的确认弹窗？"
+archetype: "Enterprise Workflow"
+difficulty: "Foundation"
+sliceId: "destructive-guard"
+keyRule: "量化爆炸半径 + 不可逆明确标签 + 精确命名输入解锁 + 按钮物理隔离"
+antiPattern: "使用浏览器默认 confirm('确定删除吗？')，或把删除按钮和普通取消按钮做成相同权重"
+order: 5
+---
+
+import XRaySlice from '../../components/XRaySlice';
+
+<XRaySlice client:load sliceId="destructive-guard" />
+
+## 为什么这个设计成立
+
+人脑在高频操作下会自动形成“点蓝色/右侧按钮确认”的肌肉记忆。面对真正不可逆的高危动作，**有意识地增加摩擦力（Intentional Friction）** 才是好产品设计：用具体数字说出影响范围（多少行数据、多少个关联报表），并要求输入目标资源名解锁，能瞬间把用户从自动驾驶状态拉回清醒判断。
+
+## 产品决策剖析：它刻意 *不* 做什么
+
+- **不对可逆操作滥用输入解锁**：如果一个操作可以软删除 30 天内一键撤销，就应该用乐观执行 + Undo Toast，把强确认留给真正不可逆的 1% 场景。
+
+## 可直接抄走的 `DESIGN.md` 约束片段
+
+```markdown
+- Irreversible destructive confirmations MUST display quantified blast radius and require exact resource-name input to enable the danger CTA.
+```

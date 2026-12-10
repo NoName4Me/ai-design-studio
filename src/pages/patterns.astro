@@ -1,0 +1,19 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import AiPatternsSandbox from '../components/AiPatternsSandbox';
+---
+
+<StudioLayout
+  title="AI-Native 交互范式沙盒"
+  activeNav="patterns"
+>
+  <div class="kicker">WING 05 · POST-CHAT INTERACTION PATTERNS</div>
+  <h1 class="display-title">超越对话框的 <em>AI 原生交互原语</em></h1>
+  <p class="lead-copy">
+    传统软件是“固定菜单 + 表单 CRUD”，早期 AI 产品则退化成“万能聊天框 + 无限滚动文本墙”。高水准的 AI-Native 交互，是让界面根据任务复杂度与风险等级，在<strong>直接操作、流式共驾与分级门禁</strong>之间平滑切换。
+  </p>
+
+  <div style="margin-top:36px;">
+    <AiPatternsSandbox client:load />
+  </div>
+</StudioLayout>

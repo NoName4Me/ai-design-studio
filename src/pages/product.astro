@@ -1,0 +1,38 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import StateMatrixSandbox from '../components/StateMatrixSandbox';
+import ProductSenseWorkbench from '../components/ProductSenseWorkbench';
+---
+
+<StudioLayout
+  title="产品工程与 9 大状态机"
+  activeNav="product"
+>
+  <div class="kicker">WING 02 · PRODUCT SENSE &amp; STATE COMPLETENESS</div>
+  <h1 class="display-title">优秀界面只是表层，<br /><em>边界状态与取舍</em>才是产品力。</h1>
+  <p class="lead-copy">
+    AI 写一个理想态（Happy Path）只需要 10 秒，但真实世界里充满了冷启动、弱网、部分降级、超长文本与不可逆误操作。这里提供 9 大完整状态机交互沙盒，以及 LNO 杠杆分级与 Pre-mortem 事前验尸工作台。
+  </p>
+
+  <section class="section" style="margin-top:36px;">
+    <div class="section-head">
+      <div>
+        <div class="kicker">SANDBOX 01 · 9-STATE COMPLETENESS MATRIX</div>
+        <h2>同一个业务模块，一键切换 9 种真实产品状态</h2>
+      </div>
+      <p>逐个点击体验每种状态的设计原则、常见反面教材与上线验收清单。</p>
+    </div>
+    <StateMatrixSandbox client:load />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">WORKBENCH 02 · LNO + ANTI-GOALS + PRE-MORTEM</div>
+        <h2>产品判断力工作台：写代码前先砍掉 60% 伪需求</h2>
+      </div>
+      <p>通过 LNO 分级、反目标宣言与事前验尸，一键生成可直接放进仓库的产品取舍规格。</p>
+    </div>
+    <ProductSenseWorkbench client:load />
+  </section>
+</StudioLayout>

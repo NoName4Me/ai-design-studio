@@ -1,0 +1,33 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "spec": "W3C Design Tokens 2025.10 (DTCG)",
+    "archetype": "Swiss-Japanese Architectural Editorial",
+    "source": "AI Design Studio OS"
+  },
+  "color": {
+    "primitive": {
+      "paper": { "$value": "#f6f5f0", "$type": "color" },
+      "white": { "$value": "#ffffff", "$type": "color" },
+      "ink": { "$value": "#141413", "$type": "color" },
+      "muted": { "$value": "#52514c", "$type": "color" },
+      "hairline": { "$value": "#dfddd5", "$type": "color" },
+      "vermilion": { "$value": "#b84222", "$type": "color" },
+      "obsidian": { "$value": "#111110", "$type": "color" }
+    },
+    "semantic": {
+      "bg.page": { "$value": "{color.primitive.paper}", "$type": "color" },
+      "bg.surface": { "$value": "{color.primitive.white}", "$type": "color" },
+      "text.primary": { "$value": "{color.primitive.ink}", "$type": "color" },
+      "text.secondary": { "$value": "{color.primitive.muted}", "$type": "color" },
+      "border.subtle": { "$value": "{color.primitive.hairline}", "$type": "color" },
+      "action.primary": { "$value": "{color.primitive.vermilion}", "$type": "color" }
+    }
+  },
+  "dimension": {
+    "space.unit": { "$value": "8px", "$type": "dimension" },
+    "radius.sm": { "$value": "6px", "$type": "dimension" },
+    "radius.md": { "$value": "10px", "$type": "dimension" },
+    "measure.body": { "$value": "62ch", "$type": "dimension" }
+  }
+}

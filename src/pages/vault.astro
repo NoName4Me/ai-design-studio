@@ -1,0 +1,31 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import InspirationVault from '../components/InspirationVault';
+import { withBase } from '../lib/url';
+---
+
+<StudioLayout
+  title="好设计·好交互·好视觉·好产品灵感库"
+  description="24 个世界级产品、交互、视觉与跨界标杆的“三行拆解”收集库，支持微缩视觉预览、跳转实景风格 Demo、本地收藏与录入。"
+  activeNav="vault"
+>
+  <div class="kicker">WING 07 · CURATED INSPIRATION VAULT</div>
+  <h1 class="display-title">
+    不是书签坟墓，<br />
+    是可偷规则的<em>世界级灵感库</em>。
+  </h1>
+  <p class="lead-copy">
+    只收藏不拆解等于零。这里首批精选 <strong>24 个好产品、好交互、好视觉与跨界采风标杆</strong>，每张卡片均自带<strong>实景微缩预览窗</strong>与“看到了什么（SEE）/ 为什么成立（WHY）/ 要偷哪条规则（STEAL）”三行拆解，并可一键进入完整实景 Demo。
+  </p>
+
+  <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+    <a class="btn primary" href={withBase('/demo')}>进入 8 风格 × 5 网页形态实景 Demo 展台 →</a>
+    <span class="font-mono-tech" style="font-size: 11.5px; color: var(--muted);">
+      点击下方任意卡片顶部的微缩预览窗，也可直接以对应风格打开 Demo
+    </span>
+  </div>
+
+  <div style="margin-top:24px;">
+    <InspirationVault client:load demoBaseUrl={withBase('/demo')} />
+  </div>
+</StudioLayout>

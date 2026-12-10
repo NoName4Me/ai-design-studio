@@ -1,0 +1,29 @@
+---
+title: "AI 改写与代码生成的 Inline Diff 逐块审阅"
+problem: "AI 直接重写整段代码或文案时，如何让用户 2 秒看清改了哪几行并安全采纳？"
+archetype: "AI Agent"
+difficulty: "Advanced"
+sliceId: "inline-diff"
+keyRule: "原地红绿行级 Diff + 逐块 Accept/Reject + 明确显示变更统计（+N / -M）"
+antiPattern: "把修改后的完整 200 行文本重新吐在聊天框里，让用户肉眼找不同"
+order: 7
+---
+
+import XRaySlice from '../../components/XRaySlice';
+
+<XRaySlice client:load sliceId="inline-diff" />
+
+## 为什么这个设计成立
+
+Cursor 和现代 AI 编辑器的核心突破不是模型本身，而是**把修改权交回给人类审阅（Human-in-the-loop Diff）**。人类一眼就能在上下文中判断某一行删改合不合理，但几乎不可能在两段分离的 100 行文本里肉眼找差异。
+
+## 产品决策剖析：它刻意 *不* 做什么
+
+- **不静默覆盖用户原文**：任何 AI 改写必须保留可逆性，支持一键回退或逐块拒绝。
+- **不混用整段高亮**：仅高亮真正发生删增的行，保持上下文冷静中性。
+
+## 可直接抄走的 `DESIGN.md` 约束片段
+
+```markdown
+- AI edits to user-authored text or code MUST render as an inline hunk diff with per-hunk Accept / Reject controls and a `+add / -del` summary.
+```

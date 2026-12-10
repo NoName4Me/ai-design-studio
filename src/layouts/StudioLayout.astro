@@ -1,0 +1,135 @@
+---
+import '../styles/studio.css';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'home' | 'gym' | 'product' | 'ab' | 'studio' | 'patterns' | 'atlas' | 'vault' | 'demo';
+}
+
+const {
+  title,
+  description = 'AI Product & Design Engineering OS — 审美健身房、产品状态机、X 光解剖标本库、灵感收集库与实时风格复刻展台。',
+  activeNav = 'home',
+} = Astro.props;
+
+const navItems = [
+  { id: 'home', label: '总览', href: withBase('/') },
+  { id: 'gym', label: '品味健身房', href: withBase('/gym') },
+  { id: 'product', label: '产品与状态机', href: withBase('/product') },
+  { id: 'ab', label: 'A/B 对照', href: withBase('/ab-lab') },
+  { id: 'studio', label: '契约生成', href: withBase('/studio') },
+  { id: 'patterns', label: 'AI 交互', href: withBase('/patterns') },
+  { id: 'atlas', label: 'X 光标本', href: withBase('/atlas') },
+  { id: 'vault', label: '灵感库', href: withBase('/vault') },
+  { id: 'demo', label: '风格 Demo', href: withBase('/demo') },
+] as const;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{title} · AI Design Studio OS</title>
+    <script is:inline>
+      (() => {
+        const key = 'ai_design_studio_theme';
+        const saved = localStorage.getItem(key);
+        const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="studio-nav">
+      <div class="studio-nav-inner">
+        <a class="studio-brand" href={withBase('/')}>
+          <span class="studio-mark">DS</span>
+          <span>AI Design Studio<small>Product &amp; Taste OS</small></span>
+        </a>
+        <nav class="studio-links" aria-label="主导航">
+          {navItems.map((item) => (
+            <a href={item.href} class={activeNav === item.id ? 'active' : ''}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换明暗主题">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span id="theme-label">Obsidian</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="studio-main">
+      <slot />
+    </main>
+
+    <footer class="studio-footer">
+      <span>AI Design Studio OS · Product Sense, Taste Calibration &amp; Agent Contracts</span>
+      <span>
+        Astro + React Islands · Zero-Cost Static CI ·
+        <a href={withBase('/registry/swiss-editorial.tokens.json')} style="text-decoration:underline;">W3C Tokens JSON</a>
+      </span>
+    </footer>
+
+    <div class="toast" id="studio-toast" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      (() => {
+        const KEY = 'ai_design_studio_theme';
+        const root = document.documentElement;
+        const label = document.getElementById('theme-label');
+        const btn = document.getElementById('theme-toggle');
+
+        function syncLabel() {
+          const t = root.getAttribute('data-theme') || 'light';
+          if (label) label.textContent = t === 'dark' ? 'Paper' : 'Obsidian';
+        }
+
+        syncLabel();
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const cur = root.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem(KEY, next);
+            syncLabel();
+          });
+        }
+
+        let toastTimer = null;
+        window.studioToast = (msg) => {
+          const el = document.getElementById('studio-toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        };
+
+        window.studioCopy = async (text, okMsg) => {
+          try {
+            await navigator.clipboard.writeText(text);
+            window.studioToast(okMsg || '已复制到剪贴板');
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            window.studioToast(okMsg || '已复制到剪贴板');
+          }
+        };
+      })();
+    </script>
+  </body>
+</html>

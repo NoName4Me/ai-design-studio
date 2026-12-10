@@ -1,0 +1,38 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import EyeCalibrationGame from '../components/EyeCalibrationGame';
+import TrainingTracker from '../components/TrainingTracker';
+---
+
+<StudioLayout
+  title="从 0 到 1 品味健身房"
+  activeNav="gym"
+>
+  <div class="kicker">WING 01 · TASTE &amp; CRAFT GYM</div>
+  <h1 class="display-title">品味不是天赋，<br />是可拆解的<em>高频刻意练习</em>。</h1>
+  <p class="lead-copy">
+    绝大多数人提升不了审美，是因为只“看图”不“动手”。这里把从 0 到 1 的品味进化拆成两部分：先用 6 关微差盲测校准眼力，再按 12 周四阶段实操表亲手完成临摹、刻意破坏、AI 手术台与独立交付。
+  </p>
+
+  <section class="section" style="margin-top:36px;">
+    <div class="section-head">
+      <div>
+        <div class="kicker">DRILL 01 · EYE CALIBRATION</div>
+        <h2>眼力微差盲测：5 秒识别“看着不舒服”的工程根因</h2>
+      </div>
+      <p>每关只有 1 个核心差异（数字对齐、主次按钮、容器节食、字距行高、错误恢复、空状态），盲选并记住背后的硬规则。</p>
+    </div>
+    <EyeCalibrationGame client:load />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">CURRICULUM · 12-WEEK HANDS-ON ROADMAP</div>
+        <h2>12 周四阶段实操训练表（支持本地打卡）</h2>
+      </div>
+      <p>每周只要求完成 1–2 个有明确交付物的硬练习，全部做完你会拥有自己的设计词典、个人 DESIGN.md 与上线作品。</p>
+    </div>
+    <TrainingTracker client:load />
+  </section>
+</StudioLayout>

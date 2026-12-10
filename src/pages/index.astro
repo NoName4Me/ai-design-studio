@@ -1,0 +1,268 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import HeroTasteScrubber from '../components/HeroTasteScrubber';
+import { withBase } from '../lib/url';
+---
+
+<StudioLayout title="总览" activeNav="home">
+  <!-- Hero with Live Interactive Scrubber -->
+  <section class="hero-split">
+    <div>
+      <div class="kicker">ISSUE 02 · PRODUCT &amp; DESIGN ENGINEERING OS</div>
+      <h1 class="display-title">
+        当代码趋近零成本，<br />
+        <em>产品判断与品味</em>才是护城河。
+      </h1>
+      <p class="lead-copy">
+        AI 能在一分钟内写出可运行的界面，但默认产出总陷入“紫蓝渐变、卡片堆砌、只做理想态、万物皆聊天框”的均值平庸。这个开源工作室把<strong>审美训练、9 大产品状态机、X 光解剖标本</strong>与<strong>人机共用四协议契约</strong>合为一体。
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
+        <a class="btn primary" href={withBase('/demo')}>体验 8 风格实景 Demo</a>
+        <a class="btn" href={withBase('/gym')}>12 周品味健身房</a>
+        <a class="btn" href={withBase('/vault')}>24 标杆灵感库</a>
+      </div>
+
+      <!-- Compact Capability Strip -->
+      <div class="hero-strip">
+        <div>
+          <span class="font-mono-tech">01 · HUMANS</span>
+          <strong>10 关眼力盲测 · 12 周实操打卡</strong>
+        </div>
+        <div>
+          <span class="font-mono-tech">02 · PRODUCT</span>
+          <strong>9 状态机矩阵 · 8×5 风格实景 Demo</strong>
+        </div>
+        <div>
+          <span class="font-mono-tech">03 · AGENTS</span>
+          <strong>DESIGN.md · W3C Tokens · SKILL.md</strong>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <HeroTasteScrubber client:load />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">EIGHT STUDIO WINGS</div>
+        <h2>八大核心实操工作区</h2>
+      </div>
+      <p>拒绝纯理论说教——每个工作区都是可动手操作、可打卡沉淀、可直接导出复用的活工具。</p>
+    </div>
+
+    <!-- Flagship Spotlight Pair: Inspiration Vault + Live Style Demo Stage -->
+    <div class="grid-2" style="margin-bottom:18px;">
+      <a class="card card-link" href={withBase('/vault')} style="padding:24px;background:var(--surface-elevated);">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="card-num">WING 07 · INSPIRATION VAULT</span>
+            <span class="tag accent">24 个世界级标杆</span>
+          </div>
+          <h3 style="font-size:19px;margin-top:8px;">好设计 · 好交互 · 好视觉 · 好产品灵感库</h3>
+          <p style="margin-top:6px;">每张卡片自带实景微缩预览窗与「三行拆解（SEE / WHY / STEAL）」，支持本地收藏、录入自己的拆解、导出 Markdown 与复制 AI 指令。</p>
+        </div>
+        <div class="card-foot">
+          <span>24 个标杆 + 本地持久化采集</span>
+          <span>浏览灵感库 →</span>
+        </div>
+      </a>
+
+      <a class="card card-link" href={withBase('/demo')} style="padding:24px;background:var(--surface-elevated);">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="card-num">WING 08 · LIVE STYLE STAGE</span>
+            <span class="tag signal">8 风格 × 5 网页形态</span>
+          </div>
+          <h3 style="font-size:19px;margin-top:8px;">世界级风格实景复刻展台</h3>
+          <p style="margin-top:6px;">在 Linear、Stripe、Vercel Geist、Aesop、Teenage Engineering、出版书纸、Raycast、TradingView 之间实时切换，重绘落地页、控制台、定价、文档与设置页。</p>
+        </div>
+        <div class="card-foot">
+          <span>支持 X-Ray 透视与窄屏切换</span>
+          <span>进入展台 →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Top 2 Flagship Bento Cards with Live Mini-Wireframes -->
+    <div class="grid-2" style="margin-bottom:18px;">
+      <a class="card card-link" href={withBase('/gym')} style="padding:26px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="card-num">WING 01 · TASTE GYM</span>
+            <span class="tag accent">从 0 到 1 实操</span>
+          </div>
+          <h3 style="font-size:19px;">品味健身房：眼力微差盲测 + 12 周训练营</h3>
+          <p>通过 10 关 5 秒盲选校准字距、对齐、对比度与决策密度，再按四阶段完成三行拆解、手写 Copywork、刻意破坏与 AI 手术台打卡。</p>
+          <div class="mini-preview">
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);">
+              <span>EYE DRILL · ROUND 01</span><span>TABULAR-NUMS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+              <div style="padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:11px;color:var(--muted);">12.4 ms · 118.234 ms</div>
+              <div style="padding:8px;border:1px solid var(--ok);border-radius:6px;background:var(--ok-soft);font-family:var(--mono);font-size:11px;color:var(--ok);">012.4 ms · 118.2 ms</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>10 关盲测 × 12 周本地持久化打卡</span>
+          <span>开始训练 →</span>
+        </div>
+      </a>
+
+      <a class="card card-link" href={withBase('/product')} style="padding:26px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="card-num">WING 02 · PRODUCT CRAFT</span>
+            <span class="tag signal">产品力核心</span>
+          </div>
+          <h3 style="font-size:19px;">产品工程实验室：9 大状态机 + LNO 取舍台</h3>
+          <p>真正区分业余 UI 与专业产品的不是理想态，而是冷启动、加载、部分降级、可恢复报错、极端数据与不可逆防误触。</p>
+          <div class="mini-preview">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              {['Ideal', 'Empty', 'Loading', 'Partial', 'Error', 'Offline', 'Extreme', 'Permission', 'Destructive'].map((s, i) => (
+                <span class={`tag ${i === 1 ? 'accent' : i === 4 || i === 8 ? 'danger' : ''}`} style="font-size:10px;">{s}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>9 状态一键切换 + Pre-mortem 事前验尸</span>
+          <span>进入沙盒 →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bottom 4 Compact Studio Cards -->
+    <div class="grid-4">
+      <a class="card card-link" href={withBase('/ab-lab')} style="padding:20px;">
+        <div>
+          <div class="card-num">WING 03</div>
+          <h3>A/B 审美对照台</h3>
+          <p>4 大真实场景并排解剖，开启 X 光网格并一键复制反 Slop 修复指令。</p>
+        </div>
+        <div class="card-foot">
+          <span>4 组实景</span>
+          <span>打开 →</span>
+        </div>
+      </a>
+
+      <a class="card card-link" href={withBase('/studio')} style="padding:20px;">
+        <div>
+          <div class="card-num">WING 04</div>
+          <h3>四协议契约生成</h3>
+          <p>实时调校色板字阶，一键导出 DESIGN.md、W3C tokens.json、SPEC 与 SKILL。</p>
+        </div>
+        <div class="card-foot">
+          <span>4 套标准协议</span>
+          <span>生成 →</span>
+        </div>
+      </a>
+
+      <a class="card card-link" href={withBase('/patterns')} style="padding:20px;">
+        <div>
+          <div class="card-num">WING 05</div>
+          <h3>AI 原生交互范式</h3>
+          <p>亲手体验 Generative UI、流式中途纠偏（Steering）与三层风险门禁。</p>
+        </div>
+        <div class="card-foot">
+          <span>3 组原型</span>
+          <span>体验 →</span>
+        </div>
+      </a>
+
+      <a class="card card-link" href={withBase('/atlas')} style="padding:20px;">
+        <div>
+          <div class="card-num">WING 06</div>
+          <h3>X 光解剖标本库</h3>
+          <p>按产品难题索引的 MDX 可交互切片，附带四大行业视觉语法图谱。</p>
+        </div>
+        <div class="card-foot">
+          <span>8 组活标本</span>
+          <span>查阅 →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4-Step Loop -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">2026 DESIGN ENGINEERING LOOP</div>
+        <h2>让 AI 稳定产出高品味产品的四步黄金闭环</h2>
+      </div>
+      <p>结合 W3C DTCG、Google DESIGN.md、SPEC.md 与真机独立评审的现代研发节奏。</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card" style="padding:18px;">
+        <span class="card-num">STEP 01</span>
+        <h3 style="font-size:15px;">先定取舍与反目标</h3>
+        <p>用 LNO 锁定 2 个高杠杆体验，把诱惑功能写进 Anti-Goals，完成 Pre-mortem 预演。</p>
+      </div>
+      <div class="card" style="padding:18px;">
+        <span class="card-num">STEP 02</span>
+        <h3 style="font-size:15px;">注入双契约协议</h3>
+        <p>在仓库根目录放入 <code>DESIGN.md</code>、<code>tokens.json</code> 与 <code>SPEC.md</code>，收束模型自由度。</p>
+      </div>
+      <div class="card" style="padding:18px;">
+        <span class="card-num">STEP 03</span>
+        <h3 style="font-size:15px;">补齐 9 状态与原语</h3>
+        <p>覆盖空态、报错、极端数据与分级审批门禁，用直接操作替代纯文本长篇大论。</p>
+      </div>
+      <div class="card" style="padding:18px;">
+        <span class="card-num">STEP 04</span>
+        <h3 style="font-size:15px;">独立上下文真机复核</h3>
+        <p>用浏览器实拍明暗双主题与移动端截图，交给独立评审 Agent 按 <code>SKILL.md</code> 挑刺修剪。</p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-split .display-title {
+      font-size: clamp(1.85rem, 2.75vw, 2.4rem);
+      line-height: 1.24;
+    }
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-strip span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .hero-strip strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .mini-preview {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    @media (max-width: 960px) {
+      .hero-split { grid-template-columns: 1fr; }
+      .hero-strip { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</StudioLayout>

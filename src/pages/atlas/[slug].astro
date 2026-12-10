@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('atlas');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<StudioLayout
+  title={entry.data.title}
+  description={entry.data.problem}
+  activeNav="atlas"
+>
+  <div style="margin-bottom:20px;">
+    <a href={withBase('/atlas')} class="btn" style="padding:5px 11px;font-size:12px;">
+      ← 返回 X 光标本库
+    </a>
+  </div>
+
+  <div class="kicker">SPECIMEN 0{entry.data.order} · {entry.data.archetype.toUpperCase()}</div>
+  <h1 class="display-title">{entry.data.title}</h1>
+  <p class="lead-copy">{entry.data.problem}</p>
+
+  <div class="grid-2" style="margin-top:24px;">
+    <div class="card" style="padding:16px 18px;background:var(--ok-soft);border-color:color-mix(in srgb, var(--ok) 30%, transparent);">
+      <div class="font-mono-tech" style="font-size:11px;color:var(--ok);font-weight:600;">CORE RULE</div>
+      <div style="margin-top:4px;font-size:13.5px;color:var(--ink);">{entry.data.keyRule}</div>
+    </div>
+    <div class="card" style="padding:16px 18px;background:var(--danger-soft);border-color:color-mix(in srgb, var(--danger) 30%, transparent);">
+      <div class="font-mono-tech" style="font-size:11px;color:var(--danger);font-weight:600;">ANTI-PATTERN TO AVOID</div>
+      <div style="margin-top:4px;font-size:13.5px;color:var(--ink);">{entry.data.antiPattern}</div>
+    </div>
+  </div>
+
+  <article class="mdx-prose" style="margin-top:28px;">
+    <Content />
+  </article>
+</StudioLayout>

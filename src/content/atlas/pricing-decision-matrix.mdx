@@ -1,0 +1,29 @@
+---
+title: "高转化定价矩阵：帮用户 10 秒做决定而非制造焦虑"
+problem: "3 个套餐并排展示时，如何让用户一眼看懂区别并果断选择，而不是被 40 行打勾列表淹没？"
+archetype: "SaaS Product"
+difficulty: "Foundation"
+sliceId: "pricing-matrix"
+keyRule: "限制 3 档方案 + 仅高亮 1 档推荐项 + 每档只列 3–4 条决定性差异指标"
+antiPattern: "5 个套餐并排 + 每个套餐挂 4 个促销徽章 + 40 行全是绿勾的无效功能对比"
+order: 8
+---
+
+import XRaySlice from '../../components/XRaySlice';
+
+<XRaySlice client:load sliceId="pricing-matrix" />
+
+## 为什么这个设计成立
+
+根据席克定律（Hick's Law），选项与无关差异越多，用户放弃决策的概率越高。高水准的定价矩阵只做三件事：**明确每档适合谁、用等宽数字呈现决定性配额差异、只给推荐档位 1 个实心主按钮**。
+
+## 产品决策剖析：它刻意 *不* 做什么
+
+- **不把基础标配写进卖点**：诸如“支持 HTTPS”“24 小时在线”属于基础预期，放进卡片只会稀释真正的升级理由。
+- **不给所有套餐都用同权重实心按钮**：次要方案用描边按钮，视觉焦点自然落在推荐方案。
+
+## 可直接抄走的 `DESIGN.md` 约束片段
+
+```markdown
+- Pricing grids MUST cap visible tiers at 3, highlight at most 1 recommended tier with a filled primary CTA, and list only concrete quantitative differentiators.
+```
