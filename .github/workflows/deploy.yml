@@ -24,7 +24,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -35,8 +35,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Anti-Slop & Integrity Gate
-        run: python3 check.py
+      - name: Run TypeScript & Anti-Slop Gate
+        run: |
+          pnpm astro check
+          python3 check.py
 
       - name: Build static Astro site for GitHub Pages
         run: pnpm astro build --site https://noname4me.github.io --base /ai-design-studio

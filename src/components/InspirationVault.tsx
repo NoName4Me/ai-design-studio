@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent, type MouseEvent } from 'react';
 import {
   CATEGORY_LABELS,
   INITIAL_VAULT_ITEMS,
@@ -11,7 +11,9 @@ import {
   type PageArchetypeId,
   type StyleDemoId,
 } from '../data/styleDemos';
-import { FullStyleReplica, MiniSpecimenCanvas } from './StyleSpecimens';
+import { MiniSpecimenCanvas } from './MiniSpecimenCanvas';
+
+const FullStyleReplica = lazy(() => import('./FullStyleReplica'));
 
 type FilterTab = 'all' | VaultCategory | 'saved';
 
@@ -22,12 +24,12 @@ const VAULT_TO_DEMO_STYLE: Record<string, StyleDemoId> = {
   linear: 'linear',
   stripe: 'stripe',
   raycast: 'raycast',
-  perplexity: 'linear',
-  notion: 'editorial',
+  perplexity: 'perplexity',
+  notion: 'notion',
   superhuman: 'linear',
-  figma: 'raycast',
-  tldraw: 'vercel',
-  cursor: 'linear',
+  figma: 'figma',
+  tldraw: 'figma',
+  cursor: 'cursor',
   framer: 'vercel',
   'rauno-craft': 'vercel',
   'emil-animations': 'vercel',
@@ -39,7 +41,7 @@ const VAULT_TO_DEMO_STYLE: Record<string, StyleDemoId> = {
   tradingview: 'tradingview',
   'dieter-rams': 'teenage',
   'muji-hara': 'aesop',
-  'laws-of-ux': 'linear',
+  'laws-of-ux': 'perplexity',
   mobbin: 'stripe',
   'w3c-dtcg': 'tradingview',
   'shreyas-product': 'editorial',
@@ -108,7 +110,7 @@ export default function InspirationVault() {
     setModalCompact(false);
   }
 
-  function toggleSave(id: string, e?: React.MouseEvent) {
+  function toggleSave(id: string, e?: MouseEvent) {
     if (e) e.stopPropagation();
     setSavedIds((prev) => {
       const next = { ...prev, [id]: !prev[id] };
@@ -121,7 +123,7 @@ export default function InspirationVault() {
     });
   }
 
-  function handleAdd(e: React.FormEvent) {
+  function handleAdd(e: FormEvent) {
     e.preventDefault();
     if (!name.trim() || !ruleToSteal.trim()) return;
     const item: VaultItem = {
@@ -433,7 +435,7 @@ export default function InspirationVault() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '20px',
+            padding: 'clamp(10px, 2vw, 20px)',
           }}
         >
           <div
@@ -543,10 +545,10 @@ export default function InspirationVault() {
             </div>
 
             {/* Inspector Body */}
-            <div style={{ padding: '20px 22px 26px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ padding: 'clamp(14px, 2.2vw, 22px)', display: 'flex', flexDirection: 'column', gap: 18 }}>
               {/* Optional X-Ray Token Strip */}
               {modalXray && (
-                <div className="card" style={{ padding: '14px 18px', background: 'var(--surface)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, fontSize: 12.5 }}>
+                <div className="card" style={{ padding: '14px 18px', background: 'var(--surface)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, fontSize: 12.5 }}>
                   <div>
                     <div className="font-mono-tech" style={{ fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>01 · 表面与层级</div>
                     <div style={{ color: 'var(--ink-secondary)', lineHeight: 1.55 }}>{activeSpec.designNotes.surface}</div>
@@ -562,11 +564,33 @@ export default function InspirationVault() {
                 </div>
               )}
 
-              {/* Full Interactive Bespoke Style Replica */}
-              <FullStyleReplica styleId={activeStyleId} archetype={modalView} compact={modalCompact} />
+              {/* Full Interactive Bespoke Style Replica (Lazy-Loaded) */}
+              <Suspense
+                fallback={
+                  <div
+                    className="card"
+                    style={{
+                      minHeight: 360,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                      background: 'var(--surface)',
+                    }}
+                  >
+                    <div className="font-mono-tech" style={{ fontSize: 11, color: 'var(--muted)' }}>
+                      LOADING SPECIMEN ENGINE · {activeSpec.shortName.toUpperCase()}
+                    </div>
+                    <div style={{ fontSize: 13, color: 'var(--ink-secondary)' }}>正在按需加载全尺寸交互实景...</div>
+                  </div>
+                }
+              >
+                <FullStyleReplica styleId={activeStyleId} archetype={modalView} compact={modalCompact} />
+              </Suspense>
 
               {/* Structured 3-Line Teardown + AI Prompt */}
-              <div className="card" style={{ padding: '18px 20px', background: 'var(--surface)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 14 }}>
+              <div className="card" style={{ padding: '18px 20px', background: 'var(--surface)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
                 <div>
                   <div className="font-mono-tech" style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 5 }}>01 · SEE（看到了什么）</div>
                   <div style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--ink-secondary)' }}>{activeItem.whatISee}</div>

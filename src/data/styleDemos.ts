@@ -6,7 +6,11 @@ export type StyleDemoId =
   | 'teenage'
   | 'editorial'
   | 'raycast'
-  | 'tradingview';
+  | 'tradingview'
+  | 'perplexity'
+  | 'cursor'
+  | 'notion'
+  | 'figma';
 
 export type PageArchetypeId = 'landing' | 'dashboard' | 'pricing' | 'docs' | 'settings';
 
@@ -401,6 +405,170 @@ export const STYLE_DEMOS: StyleDemoSpec[] = [
 - Palette: Slate-navy #131722, framed panel #1E222D, divider #2A2E39, neutral ink #D1D4DC.
 - Semantics: Strictly reserve #26A69A (positive) and #EF5350 (negative) for deltas/alerts only.
 - Density: Compact 4px radius, tabular-nums right-aligned numeric columns, zero decorative blur.`,
+  },
+  {
+    id: 'perplexity',
+    name: 'Perplexity · AI 信源研究引擎',
+    shortName: 'Perplexity',
+    subtitle: '深炭绿调阅读画布、顶部信源卡与内联角标溯源的信任校准界面',
+    era: 'AI ANSWER ENGINE · 2026',
+    isDark: true,
+    swatches: ['#191a1a', '#202222', '#20808d', '#e8e8e6'],
+    tokens: {
+      bg: '#191a1a',
+      surface: '#202222',
+      surfaceAlt: '#2a2d2d',
+      ink: '#e8e8e6',
+      inkMuted: '#9a9e9e',
+      line: 'rgba(255,255,255,0.09)',
+      lineStrong: 'rgba(255,255,255,0.18)',
+      accent: '#20808d',
+      accentInk: '#ffffff',
+      accentSoft: 'rgba(32,128,141,0.18)',
+      positive: '#34d399',
+      negative: '#f87171',
+      radius: '10px',
+      btnRadius: '8px',
+      shadow: 'none',
+      headingFont: FONT_SANS,
+      bodyFont: FONT_SANS,
+      monoFont: FONT_MONO,
+      headingTracking: '-0.02em',
+      headingWeight: 600,
+      heroGlow: 'none',
+    },
+    designNotes: {
+      surface: '低对比深炭底（#191A1A）配柔和灰绿面板（#202222），适合长时间研究与连续阅读。',
+      typography: '正文严格限制 62ch 行宽，每个事实陈述后紧跟内联数字角标 [1][2] 供即时核验。',
+      discipline: '克制的深青色（#20808D）只用于可点击来源与追问聚焦，把“可验证”做成第一层级 UI。',
+    },
+    designMdSnippet: `# Style Contract: Perplexity Citation Trust
+- Surface: Quiet charcoal #191A1A with #202222 source cards and hairline borders.
+- Reading measure: Constrain AI answer prose to 62ch with 1.7 line-height.
+- Citations: Surface top source cards + clickable inline citation pills [1][2] in #20808D.`,
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor · 人机共驾 Inline Diff',
+    shortName: 'Cursor',
+    subtitle: '极暗代码画布、原地红绿行级 Diff 审阅与逐块 Accept / Reject 控制权',
+    era: 'AI CODING IDE · 2026',
+    isDark: true,
+    swatches: ['#0d0d0e', '#161618', '#38bdf8', '#4ade80'],
+    tokens: {
+      bg: '#0d0d0e',
+      surface: '#151518',
+      surfaceAlt: '#1e1e23',
+      ink: '#e5e5e7',
+      inkMuted: '#8b8b96',
+      line: 'rgba(255,255,255,0.08)',
+      lineStrong: 'rgba(255,255,255,0.16)',
+      accent: '#38bdf8',
+      accentInk: '#09111a',
+      accentSoft: 'rgba(56,189,248,0.14)',
+      positive: '#4ade80',
+      negative: '#f87171',
+      radius: '8px',
+      btnRadius: '6px',
+      shadow: 'none',
+      headingFont: FONT_SANS,
+      bodyFont: FONT_SANS,
+      monoFont: FONT_MONO,
+      headingTracking: '-0.02em',
+      headingWeight: 600,
+      heroGlow: 'none',
+    },
+    designNotes: {
+      surface: '纯粹的编辑器暗底（#0D0D0E），所有视觉重心全部让位于代码内容与红绿变更块。',
+      typography: '等宽代码行号 + 清晰的 +N / -M 变更统计与快捷键胶囊（⌘Y Accept / ⌘N Reject）。',
+      discipline: '拒绝黑盒整段覆盖，用原地 Inline Diff 把最终采纳控制权牢牢交还给开发者。',
+    },
+    designMdSnippet: `# Style Contract: Cursor Inline Diff IDE
+- Surface: Editor obsidian #0D0D0E, pane #151518, 1px subtle dividers.
+- Diff semantics: Soft red removal rows and soft green addition rows with per-hunk Accept/Reject.
+- Control: Always show keyboard shortcuts (Cmd+Y / Cmd+N) and +/- line deltas.`,
+  },
+  {
+    id: 'notion',
+    name: 'Notion · 静谧块级知识画布',
+    shortName: 'Notion',
+    subtitle: '零边框暖白纸面、深炭灰墨色与聚焦时浮现的 / 斜杠命令菜单',
+    era: 'BLOCK WORKSPACE · 2026',
+    isDark: false,
+    swatches: ['#ffffff', '#f7f6f3', '#37352f', '#e16259'],
+    tokens: {
+      bg: '#ffffff',
+      surface: '#f7f6f3',
+      surfaceAlt: '#efeee9',
+      ink: '#37352f',
+      inkMuted: '#787774',
+      line: 'rgba(55,53,47,0.10)',
+      lineStrong: 'rgba(55,53,47,0.22)',
+      accent: '#e16259',
+      accentInk: '#ffffff',
+      accentSoft: 'rgba(225,98,89,0.10)',
+      positive: '#2f7d57',
+      negative: '#e16259',
+      radius: '6px',
+      btnRadius: '5px',
+      shadow: '0 8px 24px rgba(15,15,15,0.08), 0 0 0 1px rgba(15,15,15,0.06)',
+      headingFont: FONT_SANS,
+      bodyFont: FONT_SANS,
+      monoFont: FONT_MONO,
+      headingTracking: '-0.025em',
+      headingWeight: 700,
+      heroGlow: 'none',
+    },
+    designNotes: {
+      surface: '几乎隐形的工具栏与纯净白纸画布（#FFFFFF / #F7F6F3），让新手 3 秒直接开始打字。',
+      typography: '温和的深炭灰（#37352F）取代生硬纯黑，行距舒适、块级层级清晰。',
+      discipline: '把复杂能力（表格、Callout、数据库）藏在 / 斜杠浮窗后，实现极低冷启动门槛。',
+    },
+    designMdSnippet: `# Style Contract: Notion Calm Block Canvas
+- Surface: Pure #FFFFFF writing sheet, #F7F6F3 subtle sidebar/callout, #37352F soft charcoal ink.
+- Progressive complexity: Keep top chrome invisible; expose power blocks via / slash menu.
+- Restraint: Minimal borders and muted coral (#E16259) strictly for active callouts/tags.`,
+  },
+  {
+    id: 'figma',
+    name: 'Figma · 无限画布与属性检视器',
+    shortName: 'Figma',
+    subtitle: '深灰专业画布、多人实时光标与 220px 上下文感知右侧检视栏',
+    era: 'MULTIPLAYER CANVAS · 2026',
+    isDark: true,
+    swatches: ['#1e1e1e', '#2c2c2c', '#0d99ff', '#ffffff'],
+    tokens: {
+      bg: '#1e1e1e',
+      surface: '#2c2c2c',
+      surfaceAlt: '#383838',
+      ink: '#ffffff',
+      inkMuted: '#b3b3b3',
+      line: 'rgba(255,255,255,0.10)',
+      lineStrong: 'rgba(255,255,255,0.20)',
+      accent: '#0d99ff',
+      accentInk: '#ffffff',
+      accentSoft: 'rgba(13,153,255,0.18)',
+      positive: '#14ae5c',
+      negative: '#f24822',
+      radius: '6px',
+      btnRadius: '5px',
+      shadow: 'none',
+      headingFont: FONT_SANS,
+      bodyFont: FONT_SANS,
+      monoFont: FONT_MONO,
+      headingTracking: '-0.015em',
+      headingWeight: 600,
+      heroGlow: 'none',
+    },
+    designNotes: {
+      surface: '中性深灰画布（#1E1E1E）与 #2C2C2C 紧凑属性栏，绝不干扰画布内作品的真实色彩判断。',
+      typography: '极紧凑的 11px 参数标签（X / Y / W / H / R）与等宽数值框，高效且秩序井然。',
+      discipline: '选中态蓝框（#0D99FF）+ 尺寸标尺 + 上下文检视器，只显示当前选中对象需要的参数。',
+    },
+    designMdSnippet: `# Style Contract: Figma Canvas & Inspector
+- Surface: Color-neutral #1E1E1E canvas with compact #2C2C2C 220px right inspector.
+- Selection: Crisp 1px #0D99FF bounding box with corner handles and live dimension pill.
+- Density: Compact 11px parameter labels and tabular-nums inputs that adapt to selection context.`,
   },
 ];
 
